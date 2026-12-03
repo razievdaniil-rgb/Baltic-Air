@@ -40,27 +40,4 @@
   if(reveal.complete&&reveal.naturalWidth)loaded();
   new ResizeObserver(()=>{if(pinned)target(root.clientWidth*.5,root.clientHeight*.45,Math.hypot(root.clientWidth,root.clientHeight))}).observe(root);
  }
- const board=document.querySelector('.air-board');
- if(!board)return;
- const content={
-  intake:['Забор наружного воздуха','Наружный воздух поступает через воздухозаборное устройство в приточную установку.','supply'],
-  filter:['Фильтр','Задерживает пыль и частицы до подачи воздуха в помещение. Фильтрующий элемент требует регулярной замены.','supply'],
-  heater:['Нагреватель','Подогревает наружный воздух перед подачей. Работает по заданному проектом режиму.','supply'],
-  supplyfan:['Приточный вентилятор','Создаёт движение воздуха через фильтр, нагреватель и воздуховоды к диффузорам в помещении.','supply'],
-  diffuser:['Приточный диффузор','Распределяет подготовленный воздух в помещении. Расположение и расход подбирают, чтобы избежать сквозняков.','supply'],
-  grille:['Вытяжная решётка','Забирает отработанный воздух из помещения и направляет его в отдельный вытяжной канал.','extract'],
-  extractfan:['Вытяжной вентилятор','Перемещает отработанный воздух по вытяжному каналу к выбросу наружу.','extract'],
-  discharge:['Выброс наружу','Воздух удаляется из здания. Размещение выброса относительно воздухозабора определяют в проекте.','extract']
- };
- const modes=[...document.querySelectorAll('[data-air-mode]')],nodes=[...board.querySelectorAll('[data-flow-node]')];
- const title=document.querySelector('.air-explainer h3'),text=document.querySelector('.air-explainer p');
- function mode(value){board.dataset.mode=value;for(const b of modes)b.setAttribute('aria-pressed',String(b.dataset.airMode===value))}
- function select(key){
-  const item=content[key];if(!item)return;mode(item[2]);board.dataset.selected=key;
-  for(const node of nodes)node.setAttribute('aria-pressed',String(node.dataset.flowNode===key));
-  title.textContent=item[0];text.textContent=item[1];
- }
- const overview={all:['Два потока — один воздухообмен','Приток подаёт подготовленный наружный воздух. Вытяжка удаляет отработанный воздух по отдельному каналу.'],supply:['Приток: улица → помещение','Воздух проходит через фильтр, нагреватель и вентилятор. Далее по воздуховодам поступает к приточным диффузорам.'],extract:['Вытяжка: помещение → улица','Отработанный воздух поступает в решётки, проходит по отдельному каналу через вытяжной вентилятор и удаляется наружу.']};
- for(const button of modes)button.addEventListener('click',()=>{mode(button.dataset.airMode);board.dataset.selected='';for(const n of nodes)n.setAttribute('aria-pressed','false');const item=overview[button.dataset.airMode];title.textContent=item[0];text.textContent=item[1]});
- for(const node of nodes){node.setAttribute('aria-label',content[node.dataset.flowNode][0]);node.setAttribute('aria-pressed','false');node.addEventListener('click',()=>select(node.dataset.flowNode));if(node.tagName.toLowerCase()!=='button')node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(node.dataset.flowNode)}})}
 })();
