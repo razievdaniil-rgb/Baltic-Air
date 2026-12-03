@@ -1,0 +1,50 @@
+[
+  {
+    "key": "office",
+    "asset": "public/assets/inner-v7-office.jpg",
+    "prompt": "Premium photorealistic architectural engineering visualization for the internal pages of a Russian HVAC contractor website. Landscape 4:3 image, restrained warm-white and cool silver materials with small navy blue #101a9c equipment accents, soft realistic daylight, crisp physical detailing, professional architectural photography composition. Ventilation equipment is clearly visible and technically plausible, not decorative random pipes. No text, no labels, no logos, no people, no neon. Concept illustration, not a real contractor project. A modern medium-size open office with desks and a meeting room, three-quarter wide interior view. Exposed galvanized spiral ducts on proper hangers under the ceiling, with connected supply diffusers and a discreet air handling unit. Show both workstations and overhead ventilation, organized realistic routing.",
+    "responsive": "public/assets/inner-v7-office-640.jpg"
+  },
+  {
+    "key": "restaurant",
+    "asset": "public/assets/inner-v7-restaurant.jpg",
+    "prompt": "Premium photorealistic architectural engineering visualization for the internal pages of a Russian HVAC contractor website. Landscape 4:3 image, restrained warm-white and cool silver materials with small navy blue #101a9c equipment accents, soft realistic daylight, crisp physical detailing, professional architectural photography composition. Ventilation equipment is clearly visible and technically plausible, not decorative random pipes. No text, no labels, no logos, no people, no neon. Concept illustration, not a real contractor project. A clean professional restaurant kitchen, stainless steel range hood above cooking equipment, a large dedicated exhaust duct leaving the hood, separate supply air diffusers over the preparation area. Contemporary restaurant visible through pass opening. Focus on the actual kitchen ventilation installation, believable duct supports, clean brushed metal.",
+    "responsive": "public/assets/inner-v7-restaurant-640.jpg"
+  },
+  {
+    "key": "server",
+    "asset": "public/assets/inner-v7-server.jpg",
+    "prompt": "Premium photorealistic architectural engineering visualization for the internal pages of a Russian HVAC contractor website. Landscape 4:3 image, restrained warm-white and cool silver materials with small navy blue #101a9c equipment accents, soft realistic daylight, crisp physical detailing, professional architectural photography composition. Ventilation equipment is clearly visible and technically plausible, not decorative random pipes. No text, no labels, no logos, no people, no neon. Concept illustration, not a real contractor project. A professional server room aisle with four dark server racks and a clearly visible precision cooling cabinet, overhead cooling distribution and cable trays, restrained small status lights. Readable physical arrangement for equipment heat removal, no sci-fi. Three quarter view with enough room context.",
+    "responsive": "public/assets/inner-v7-server-640.jpg"
+  },
+  {
+    "key": "clinic",
+    "asset": "public/assets/inner-v7-clinic.jpg",
+    "prompt": "Premium photorealistic architectural HVAC engineering visualization, landscape 4:3 image. Silver galvanized ducts and restrained navy blue equipment accents, soft realistic daylight, crisp physical materials and technically believable installations. Commercial architectural photography, not a diagram, not a toy miniature, no text or labels or logos, no people, no neon. Concept illustration, not a real contractor project. A clean contemporary outpatient medical examination room with a medical examination couch, storage cabinets and a washbasin. Clearly visible dedicated ceiling supply and extract grilles, open ceiling service strip with neatly routed insulated ventilation ducts above, quiet professional interior. No surgical operating theatre and no dramatic hospital imagery.",
+    "responsive": "public/assets/inner-v7-clinic-640.jpg"
+  },
+  {
+    "key": "industrial",
+    "asset": "public/assets/inner-v7-industrial.jpg",
+    "prompt": "Premium photorealistic architectural HVAC engineering visualization, landscape 4:3 image. Silver galvanized ducts and restrained navy blue equipment accents, soft realistic daylight, crisp physical materials and technically believable installations. Commercial architectural photography, not a diagram, not a toy miniature, no text or labels or logos, no people, no neon. Concept illustration, not a real contractor project. A modern light industrial workshop with a compact production machine, a local metal extraction hood connected to galvanized ventilation ducts, a neat large air handling installation along a side wall, clear supported duct routing, realistic workshop lighting. Engineering system and machine in one believable wide composition, no smoke, no flying components.",
+    "responsive": "public/assets/inner-v7-industrial-640.jpg"
+  },
+  {
+    "key": "home",
+    "asset": "public/assets/inner-v7-home.jpg",
+    "prompt": "Premium photorealistic architectural HVAC engineering visualization, landscape 4:3 image. Silver galvanized ducts and restrained navy blue equipment accents, soft realistic daylight, crisp physical materials and technically believable installations. Commercial architectural photography, not a diagram, not a toy miniature, no text or labels or logos, no people, no neon. Concept illustration, not a real contractor project. A contemporary residential living room in a calm apartment. Show a discreet ceiling ventilation grille and an opened narrow ceiling service zone along one side revealing compact insulated supply duct routing, plus a clean wall mounted split air conditioner. Sofa and window context below; focus on the engineered climate installation rather than decor.",
+    "responsive": "public/assets/inner-v7-home-640.jpg"
+  },
+  {
+    "key": "design",
+    "asset": "public/assets/inner-v7-design.jpg",
+    "prompt": "Premium photorealistic HVAC engineering planning still life, landscape 4:3. A clean engineering worktable with a large precise ventilation floor plan, metal scale ruler, pencil, a small actual galvanized duct elbow and round diffuser sample, closed navy technical folder, laptop showing a simple indistinct CAD duct layout. Cropped overhead three quarter composition, soft daylight, white and silver materials, small royal blue #101a9c accents. No people, no readable text, no logos, no fake certification marks, no neon. Extremely crisp real material detail, professional engineering editorial photography. Conceptual visualization for a ventilation design service, not a photograph of the contractor.",
+    "responsive": "public/assets/inner-v7-design-640.jpg"
+  },
+  {
+    "key": "measurement",
+    "asset": "public/assets/inner-v7-measurement.jpg",
+    "prompt": "Premium photorealistic technical close-up of measuring ventilation airflow, landscape 4:3. A realistic compact handheld digital vane anemometer and a differential pressure meter with neatly coiled measuring hoses resting next to an actual ventilation grille and a partially open air handling unit service panel. Technical clipboard with simple blank ruled measurement forms, no readable numbers or invented readings. Metal filter frame and fan access visible in background, clean service setting, natural soft light, silver and white with restrained navy blue #101a9c accents. No people, no logos, no readable text, no sci-fi, no decorative random pipes. Professional crisp engineering editorial photography, conceptual visualization for ventilation inspection and commissioning.",
+    "responsive": "public/assets/inner-v7-measurement-640.jpg"
+  }
+]

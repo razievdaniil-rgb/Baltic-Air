@@ -4,6 +4,7 @@
  const main=document.querySelector('main');
  if(!main)return;
  const records=[];
+ const innerOverflow=[];
  let ready=false;
  const vh=()=>window.innerHeight;
  const panel=element=>{element.classList.add('screen-panel');return element};
@@ -21,7 +22,7 @@
  const detail=main.querySelector('.service-detail');
  let openingResult;
  if(detail){
-  const blocks=[...detail.firstElementChild.children];openingResult=blocks.shift();
+  const blocks=[...detail.firstElementChild.children];openingResult=blocks.find(b=>b.classList.contains('result-block'));if(openingResult)blocks.splice(blocks.indexOf(openingResult),1);
   const fragment=document.createDocumentFragment();
   for(const block of blocks){const el=makePanel('container service-reading');el.append(block);fragment.append(el)}
   const cost=fragment.lastElementChild;
@@ -31,10 +32,10 @@
  const article=main.querySelector('article.article-body');
  if(article){
   const date=article.querySelector('.article-date');
-  if(date)main.querySelector('.page-intro')?.append(date);
+  if(date)(main.querySelector('.inner-intro-copy')||main.querySelector('.page-intro'))?.append(date);
   const fragment=document.createDocumentFragment();
   for(const child of [...article.children]){
-   const section=makePanel('container article-body article-screen');
+   const section=makePanel('container article-body article-screen');if(article.id&&!fragment.firstElementChild)section.id=article.id;
    if(child.matches('section'))section.append(...child.childNodes);else section.append(child);
    fragment.append(section);
   }
@@ -48,7 +49,7 @@
  }
  const intro=main.querySelector(':scope > .page-intro');
  if(intro){
-  const opening=makePanel('opening-screen');intro.before(opening);
+  const opening=makePanel('opening-screen');intro.before(opening);if(intro.classList.contains('inner-intro'))opening.classList.add('inner-opening');
   const crumbs=main.querySelector(':scope > .breadcrumbs');if(crumbs)opening.append(crumbs);
   opening.append(intro);
   if(openingResult){const wrap=document.createElement('div');wrap.className='container opening-result';wrap.append(openingResult);opening.append(wrap)}
@@ -183,6 +184,7 @@
   document.documentElement.style.setProperty('--site-header-height',`${document.querySelector('.header').getBoundingClientRect().height}px`);
   document.documentElement.classList.add('screen-layout');
   for(const el of document.querySelectorAll('.request-compact-title'))el.remove();
+  for(const moved of innerOverflow.splice(0)){moved.placeholder.replaceWith(moved.item);moved.panel.remove()}
   configureHero();configureRequest();
   for(const record of records)paginate(record);
   if(footer){
@@ -190,6 +192,18 @@
    footer.style.setProperty('--footer-bottom',`${offset}px`);
   }
   fitOpening();
+  if(document.body.classList.contains('is-inner')){
+   const opening=main.querySelector('.inner-opening');
+   if(opening){
+    const budget=vh()-document.querySelector('.header').getBoundingClientRect().height;
+    for(const selector of ['.inner-result','.inner-intro-visual']){
+     const item=opening.querySelector(selector);
+     if(item&&opening.getBoundingClientRect().height>budget+2){
+      const separate=makePanel('container inner-overflow-panel');const placeholder=document.createComment('inner overflow');item.before(placeholder);separate.append(item);opening.after(separate);innerOverflow.push({item,placeholder,panel:separate});
+     }
+    }
+   }
+  }
   document.documentElement.dataset.screenLayout='ready';ready=true;
  }
  let timer;
