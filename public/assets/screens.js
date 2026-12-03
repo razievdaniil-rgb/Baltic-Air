@@ -192,21 +192,6 @@
   fitOpening();
   document.documentElement.dataset.screenLayout='ready';ready=true;
  }
- const descriptions={supply:'Подаёт наружный воздух. Расход рассчитываем по назначению и загрузке помещений.',extract:'Удаляет отработанный воздух, тепло и запахи. Согласуем вытяжку с объёмом притока.',measure:'Измеряем фактические расходы воздуха и регулируем систему. Результаты фиксируем в документах.'};
- const controls=[...document.querySelectorAll('[data-system]')];
- for(const button of controls)button.addEventListener('click',()=>{
-  for(const item of controls)item.setAttribute('aria-pressed',String(item===button));
-  document.querySelector('.v3-system-art').dataset.activeSystem=button.dataset.system;
-  document.querySelector('.v3-system-explanation').textContent=descriptions[button.dataset.system];
- });
-
- const cutaway=document.querySelector('.cutaway-toggle');
- if(cutaway)cutaway.addEventListener('click',()=>{
-  const open=cutaway.getAttribute('aria-pressed')!=='true';
-  cutaway.setAttribute('aria-pressed',String(open));
-  cutaway.closest('.v3-system-art').dataset.cutaway=String(open);
-  cutaway.firstChild.textContent=open?'Скрыть внутренности ':'Показать внутренности ';
- });
  let timer;
  const schedule=()=>{clearTimeout(timer);timer=setTimeout(reflow,100)};
  window.addEventListener('resize',schedule);
