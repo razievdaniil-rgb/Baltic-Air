@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {pages} from '../src/pages.mjs';
 import {layout,logo} from '../src/components.mjs';
@@ -7,9 +8,16 @@ const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out=path.join(root,'dist');
 const basePath=(process.env.PUBLIC_BASE_PATH||'').replace(/\/$/,'');
 const preview=process.env.SITE_PREVIEW==='1';
+const assetVersions=new Map();
+for(const name of await fs.readdir(path.join(root,'public/assets'))){
+ if(!/\.(css|js|svg)$/.test(name))continue;
+ const bytes=await fs.readFile(path.join(root,'public/assets',name));
+ assetVersions.set('/assets/'+name,createHash('sha256').update(bytes).digest('hex').slice(0,12));
+}
 if(basePath&&!/^\/[A-Za-z0-9_-]+$/.test(basePath))throw Error('Invalid PUBLIC_BASE_PATH');
 function render(p){
  let html=layout({...p,noindex:p.noindex||preview});
+ html=html.replace(/\b(href|src)="(\/assets\/[^"?#]+)"/g,(match,attribute,url)=>assetVersions.has(url)?`${attribute}="${url}?v=${assetVersions.get(url)}"`:match);
  if(!basePath)return html;
  html=html.replace('<html lang="ru">',`<html lang="ru" data-base-path="${basePath}">`);
  html=html.replace(/\b(href|src)="\/(?!\/)([^"]*)"/g,(_,attribute,value)=>`${attribute}="${basePath}/${value}"`);
