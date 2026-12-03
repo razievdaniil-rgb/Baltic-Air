@@ -68,3 +68,27 @@
 }
 @media(prefers-reduced-motion:reduce){.air-moving,.air-mobile-chain>span{animation:none}.air-route,.air-node,.air-node-bg,.air-mobile-route{transition:none}}
 @media print{.xray-reveal,.xray-lens,.xray-toggle,.xray-hint{display:none!important}.hero-xray>.xray-surface{mask-image:none!important}.air-moving{animation:none}}
+/* Give the drawing the full available width rather than boxing a small SVG
+   inside a taller canvas. Controls share the heading row to release height. */
+@media(min-width:701px){
+ .screen-layout .v6-airflow{--screen-space:20px}
+ .screen-layout .v6-airflow>.container{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 25px}
+ .air-heading{grid-column:1;align-self:center;gap:0}.air-heading>p{display:none}
+ .air-mode-controls{grid-column:2;align-self:end;margin-bottom:2px}
+ .air-board,.air-explainer,.air-footer{grid-column:1/-1}
+ .air-board{padding:9px 12px}
+ .air-desktop{height:auto;aspect-ratio:920/365;max-height:calc(var(--screen-height) - 270px)}
+ .air-explainer{min-height:66px;padding:12px 17px}
+ .air-node text{font-size:12px}.air-zone-title{font-size:13px}.air-unit-title{font-size:12px}.air-route-label{font-size:12px}
+ .air-explainer-hint{display:none}
+}
+@media(min-width:701px) and (max-width:1050px){
+ .air-mode-controls button{font-size:11px;padding-inline:12px}
+ .air-desktop{max-height:calc(var(--screen-height) - 320px)}
+ .v6-airflow .air-heading h2{font-size:28px}
+}
+@media(max-width:700px) and (min-height:701px){
+ .air-mobile button{min-height:48px;font-size:11px}.air-mobile-route>strong{font-size:12px}
+ .air-mobile-room{padding-block:13px}.air-mobile-room>span:first-child{font-size:12px}.air-mobile-room>span:last-child{font-size:9px}
+ .air-mobile .air-mobile-end{font-size:10px;min-height:29px}
+}
