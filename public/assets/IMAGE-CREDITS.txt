@@ -6,3 +6,7 @@ Responsive WebP versions supplied by Unsplash's image CDN.
 
 The remaining photographs and document scans were copied from the original balticair.ru
 provided by the site owner. They remain explicitly described as archive material.
+
+
+hvac-hero-v5.jpg
+Generated with the built-in image_gen tool for this redesign. Conceptual visualization of commercial ventilation, explicitly labeled as visualization; not a photograph of completed company work. Original generated PNG retained in work/hvac-hero-v5.png.

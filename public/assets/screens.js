@@ -76,7 +76,7 @@
  const selectors=[
   '.expertise-table','.object-directory','.delivery-grid > ol',
   '.service-list','.solution-cards','.projects-grid','.document-grid',
-  '.articles-grid','.cost-table','.principles-grid','.v3-task-grid',
+  '.articles-grid','.cost-table','.principles-grid','.v3-task-grid','.v3-object-links',
  ];
  for(const selector of selectors)for(const collection of main.querySelectorAll(selector)){
   const root=originalRoot(collection);if(!root||records.some(r=>r.root===root))continue;
@@ -200,6 +200,13 @@
   document.querySelector('.v3-system-explanation').textContent=descriptions[button.dataset.system];
  });
 
+ const cutaway=document.querySelector('.cutaway-toggle');
+ if(cutaway)cutaway.addEventListener('click',()=>{
+  const open=cutaway.getAttribute('aria-pressed')!=='true';
+  cutaway.setAttribute('aria-pressed',String(open));
+  cutaway.closest('.v3-system-art').dataset.cutaway=String(open);
+  cutaway.firstChild.textContent=open?'Скрыть внутренности ':'Показать внутренности ';
+ });
  let timer;
  const schedule=()=>{clearTimeout(timer);timer=setTimeout(reflow,100)};
  window.addEventListener('resize',schedule);

@@ -1,6 +1,7 @@
 import {company,services,solutions,projects,articles} from './data.mjs';
 import {icon,button,pageIntro,serviceList,faq,related,esc} from './components.mjs';
 import {home} from './home.mjs';
+import {roomDrawing} from './illustrations.mjs';
 export const pages=[];
 const add=(path,title,description,body,other={})=>pages.push({path,title,description,body,...other});
 const sectionTitle=(label,title,extra='')=>`<div class="section-heading"><div><p class="eyebrow">${label}</p><h2>${title}</h2></div>${extra}</div>`;
@@ -10,7 +11,7 @@ const contactLinks=`<div class="contact-links"><a href="tel:${company.tel}">${ic
 
 add('/','Вентиляция и кондиционирование в СПб — Балтийский Воздух','Проектирование, монтаж, паспортизация и обслуживание вентиляции в Санкт-Петербурге. Инженерные системы для офисов, клиник, ресторанов и производств.',home);
 
-function buildingDiagram(type){const medical=type==='meditsina';const home=type==='doma';return `<svg viewBox="0 0 620 280" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid-${type}" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#d5e4ef" stroke-width=".6"/></pattern></defs><rect width="620" height="280" fill="url(#grid-${type})"/><g stroke="#6e8aa6" stroke-width="1.3"><path d="m113 158 192 99 205-109-193-96-204 106Z" fill="#eef4f9"/><path d="M113 158V70l204-55 193 87v46M113 70l192 87 205-55M305 157v100"/><path d="m156 179 205-110M200 201l204-112M245 224l204-113M160 182V93m45 113v-92m45 115v-93M355 230v-99m51 73v-97m51 70V96"/>${home?'<path d="m113 70 204-65 193 97M213 115V67l75-23v104"/>':''}${medical?'<path d="M350 78v32m-16-16h32" stroke="#101a9c" stroke-width="4"/>':''}</g><g stroke="#101a9c" stroke-width="3" stroke-linecap="round"><path class="air-path" d="m89 126 86-45 133 65 78-42 105 53"/><path class="air-path air-path-second" d="m143 213 86-45 87 43 118-63 66 33"/></g><g fill="#101a9c"><circle cx="89" cy="126" r="5"/><circle cx="491" cy="157" r="5"/><circle cx="143" cy="213" r="5"/><circle cx="500" cy="181" r="5"/></g><g stroke="#101a9c"><path d="M43 40h35M43 40v35M577 240h-35M577 240v-35"/></g></svg>`}
+function buildingDiagram(type){return roomDrawing(type)}
 
 add('/uslugi/','Услуги вентиляции и кондиционирования в СПб — Балтийский Воздух','Проектирование, монтаж, обследование, паспортизация, пусконаладка и обслуживание вентиляции. Выберите услугу или обсудите комплекс работ.',pageIntro({eyebrow:'УСЛУГИ',title:'Вся система. <br>Каждый этап.',description:'Подключаемся на любом этапе: от обследования существующей вентиляции до проектирования и монтажа нового комплекса.'})+`<section class="container section section-topless">${serviceList()}<div class="callout"><h2>Не знаете, с чего начать?</h2><p>Опишите объект и задачу. Поможем определить следующий шаг.</p>${button('Обсудить задачу')}</div></section>`,{crumbs:[['Услуги']]});
 for(const s of services){
