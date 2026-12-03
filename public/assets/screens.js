@@ -185,6 +185,10 @@
   for(const el of document.querySelectorAll('.request-compact-title'))el.remove();
   configureHero();configureRequest();
   for(const record of records)paginate(record);
+  if(footer){
+   const offset=Math.min(0,vh()-footer.getBoundingClientRect().height);
+   footer.style.setProperty('--footer-bottom',`${offset}px`);
+  }
   fitOpening();
   document.documentElement.dataset.screenLayout='ready';ready=true;
  }
