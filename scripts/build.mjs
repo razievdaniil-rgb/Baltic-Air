@@ -5,6 +5,9 @@ import {pages} from '../src/pages.mjs';
 import {layout,logo} from '../src/components.mjs';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out=path.join(root,'dist');
+// Remove only this project's generated output, after verifying the resolved target.
+if(path.dirname(path.resolve(out))!==path.resolve(root)||path.basename(out)!=='dist')throw Error('Unsafe output directory');
+await fs.rm(out,{recursive:true,force:true});
 await fs.mkdir(out,{recursive:true});
 await fs.cp(path.join(root,'public'),out,{recursive:true});
 const seen=new Set();

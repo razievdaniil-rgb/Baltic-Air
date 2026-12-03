@@ -2168,8 +2168,8 @@
     },
     {
       "phrase": "обследование вентиляции медицинского центра",
-      "cluster": "Медицинские объекты",
-      "target": "/resheniya/meditsina/",
+      "cluster": "Обследование",
+      "target": "/uslugi/obsledovanie-ventilyatsii/",
       "priority": "P1",
       "intent": "Коммерческий",
       "region": "Санкт-Петербург",
@@ -2180,8 +2180,8 @@
     },
     {
       "phrase": "паспортизация вентиляции медицинского центра",
-      "cluster": "Медицинские объекты",
-      "target": "/resheniya/meditsina/",
+      "cluster": "Паспортизация",
+      "target": "/uslugi/pasportizatsiya-ventilyatsii/",
       "priority": "P1",
       "intent": "Коммерческий",
       "region": "Санкт-Петербург",
