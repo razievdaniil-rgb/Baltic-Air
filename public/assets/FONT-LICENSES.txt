@@ -1,0 +1,12 @@
+Golos Text
+Copyright 2022 The Golos Text Project Authors.
+Source: https://github.com/google/fonts/tree/main/ofl/golostext
+License: SIL Open Font License 1.1. See golos-OFL.txt.
+
+Unbounded
+Copyright 2022 The Unbounded Project Authors.
+Source: https://github.com/google/fonts/tree/main/ofl/unbounded
+License: SIL Open Font License 1.1. See unbounded-OFL.txt.
+
+Font binaries were downloaded from Google Fonts and are stored locally.
+Font binaries use .ttf filenames and the TrueType format.

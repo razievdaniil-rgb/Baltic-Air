@@ -1,0 +1,32 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {pages} from '../src/pages.mjs';
+import {layout,logo} from '../src/components.mjs';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const out=path.join(root,'dist');
+await fs.mkdir(out,{recursive:true});
+await fs.cp(path.join(root,'public'),out,{recursive:true});
+const seen=new Set();
+for(const p of pages){
+ if(seen.has(p.path))throw Error('Duplicate route '+p.path);seen.add(p.path);
+ const dir=path.join(out,p.path);await fs.mkdir(dir,{recursive:true});
+ await fs.writeFile(path.join(dir,'index.html'),layout(p));
+}
+await fs.copyFile(path.join(out,'404/index.html'),path.join(out,'404.html'));
+const indexable=pages.filter(p=>!p.noindex);
+await fs.writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p=>`  <url><loc>https://balticair.ru${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
+await fs.writeFile(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: https://balticair.ru/sitemap.xml\n');
+const migration=JSON.parse(await fs.readFile(path.join(root,'src/redirects.json'),'utf8'));
+const accepted=migration.filter(r=>r.action==='301');
+const redirects=accepted.filter(r=>!r.from.includes('?')).map(r=>`${r.from} ${r.to} 301`).join('\n');
+await fs.writeFile(path.join(out,'_redirects'),'# Query-aware Joomla migration requires the supplied Node server or Apache rules.\n'+redirects+'\n');
+const reEscape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const apache=`# Enable only on the canonical production host after verifying the migration.\nOptions -Indexes\nDirectoryIndex index.html\nErrorDocument 404 /404.html\nRewriteEngine On\n# Host and HTTPS normalization must be configured at the TLS terminator.\n${accepted.map(r=>{
+ const u=new URL('https://balticair.ru'+r.from);
+ const conditions=r.from.includes('?')?[...u.searchParams].map(([k,v])=>`RewriteCond %{QUERY_STRING} (^|&)${reEscape(k)}=${reEscape(v)}(&|$)`).join('\n'):'RewriteCond %{QUERY_STRING} !(^|&)(start|showall|format|tmpl|print)=';
+ return conditions+'\n'+`RewriteRule ^${reEscape(decodeURIComponent(u.pathname).slice(1))}$ ${r.to} [R=301,L,NE,QSD]`;
+}).join('\n')}\n`;
+await fs.writeFile(path.join(out,'.htaccess'),apache);
+await fs.writeFile(path.join(out,'route-manifest.json'),JSON.stringify(pages.map(({path,title,noindex})=>({path,title,noindex:!!noindex})),null,2));
+console.log(`Built ${pages.length} pages (${indexable.length} indexable), ${accepted.length} redirects. Output: ${out}`);

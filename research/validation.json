@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03",
+  "build": "pass",
+  "static_checks": {
+    "pages": 34,
+    "unique_metadata": "pass",
+    "single_h1": "pass",
+    "canonical": "pass",
+    "json_ld_parse": "pass",
+    "internal_links_and_assets": "pass"
+  },
+  "http_checks": {
+    "pages_200": 34,
+    "redirects_301": 84,
+    "joomla_query_rules": "pass",
+    "missing_url_404": "pass",
+    "trailing_slash_301": "pass",
+    "unsupported_method_405": "pass"
+  },
+  "browser": {
+    "widths": [320, 390, 1440],
+    "representative_pages": ["/", "/uslugi/pasportizatsiya-ventilyatsii/", "/resheniya/meditsina/", "/kontakty/", "/stoimost/", "/dokumenty/", "/stati/proekt-montazh-puskonaladka/"],
+    "horizontal_overflow": false,
+    "broken_loaded_images": 0,
+    "console_errors_in_checked_session": 0,
+    "mobile_menu": "pass",
+    "solution_tabs": "pass",
+    "project_filters": "pass",
+    "full_homepage_visual_review": "pass"
+  },
+  "not_measured": ["Search traffic", "Keyword volumes", "Rankings", "Real lead delivery", "Field Core Web Vitals"],
+  "production_deployed": false
+}

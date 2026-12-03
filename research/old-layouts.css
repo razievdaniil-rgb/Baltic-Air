@@ -1,0 +1,362 @@
+/* CSS Document */
+#wrapper {
+  width: 1000px;
+  margin: 0 auto;
+  min-height: 100%;
+  height: auto !important;
+  height: 100%;
+}
+
+
+/* Header
+-----------------------------------------------------------------------------*/
+#header {
+  height: 375px;
+  width: 1000px;
+  background-image:url(../images/hd_back.gif);
+  background-color:#FFFFFF;
+  background-repeat:no-repeat; 
+  position:relative;  
+}
+/* Вентиляция и кондиционирования------------------*/
+#txt1 {
+  color: #101a9c;
+  font-weight: bold;
+  font-style: italic;
+  letter-spacing: 12px;
+  position:absolute;
+  top:15px;
+  left:300px;
+  width:580px;
+  }
+/* БАЛТИЙСКИЙ------------------*/  
+#txt2 {
+  color:#101a9c;
+  font-style: italic;
+  font-family:"Times New Roman", Times, serif;
+  font-size: 45px;
+  font-weight: bold;
+  position:absolute;
+  top:50px;
+  left:400px;
+  width: 200px;
+  
+}
+ 
+/* ВОЗДУХ--------------*/   
+#txt3 {
+  color:#101a9c;
+  font-style: italic;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 45px;
+  font-weight: bold;
+  position:absolute;
+  top:90px;
+  left:530px;
+  width: 180px;
+}
+
+ /* 1 НОМЕР--------------*/  
+#txt4 {
+    color:#000000;
+  font-style: italic;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 24px;
+  font-weight: bold;
+  position:absolute;
+  top: 45px;  
+  left:760px;
+  width: 230px;
+  
+  font-style: italic;
+}
+ /* 2 НОМЕР--------------*/   
+#txt5 {
+    color:#000000;
+  font-style: italic;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 24px;
+  font-weight: bold;
+  position:absolute;
+  top: 72px;  
+  left:760px;
+  width: 230px;
+  
+  font-style: italic;
+}
+
+  /* ЕМАЙЛ--------------*/   
+#txt6 {
+  color:#000000;
+  font-style: italic;
+  position:absolute;
+  top: 99px;  
+  left:760px;
+  width: 120px;
+  font-family: Geneva, Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: bold;
+}
+#At {
+  width:22px;
+  height:22px;
+  position:absolute;
+  top:93px;  
+  left:730px;
+  
+}
+
+#phone {
+  width:25px;
+  height:25px;
+  position:absolute;
+  top:43px;
+  left:730px;
+ 
+}
+ 
+/* АДРЕС------------------*/   
+
+#txt7  {
+    font-family: Georgia, "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: bold;
+  position:absolute;
+  top:130px;  
+  left:550px;
+  width: 410px;
+}
+
+#spb {
+   width:133px;
+   height:62px;
+   position:absolute;
+   top:82px;   
+   left:400px;
+   
+}
+
+#air {
+  width:148px;
+  height:39px;
+  position:absolute;
+  top:43px;  
+  left:250px;
+  
+}
+
+#topmenu {
+    margin:0 auto;
+  width: 1000px;
+  height: 80px;
+  position: absolute;
+  top: 280px;
+}
+
+#krosh {
+  margin:0 auto;
+  width: 750px;
+  height: 8px;
+  position: absolute;
+}
+
+#sideLeft {
+    float:left;
+    width: 192px;
+    margin:0 auto;
+  position:absolute;
+  top:0px;
+  left:0px;
+}
+
+#informer1 {
+    float:left;
+    width: 192px;
+    margin:0 auto;
+  position:absolute;
+}
+
+#informer2 {
+    float:left;
+    width: 192px;
+    margin:0 auto;
+  position:absolute;
+}
+
+#flesh {
+    float:left;
+    width: 192px;
+    margin:0 auto;
+  position:absolute;
+}  
+
+#kuer {
+    float:left;
+    width: 192px;
+    margin:0 auto;
+    position:absolute;  
+} 
+ #chet {  
+    float:left;
+    width: 192px;
+    margin:0 auto;
+    position:absolute;  
+}   
+
+#middle {
+  width: 100%;
+  padding: 0 0 100px;
+  height: 1%;
+   min-height:750px; 
+  position: relative;
+   background-image: url(../images/back.gif);
+  background-repeat: repeat-x; 
+}
+#middle:after {
+  content: '.';
+  display: block;
+  clear: both;
+  visibility: hidden;
+  height: 0;
+}
+#container {
+  width: 100%;
+  float: left;
+  overflow: hidden;
+}
+#content{
+   
+ 
+  padding-top: 0;
+  padding-right: 4px;
+  padding-bottom: 0;
+  padding-left: 205px;
+      
+}
+#tabl
+{
+  padding-right: 200px;  
+}
+
+ #novosti {
+  position: absolute; 
+  margin:0 auto;
+  
+}  
+
+#sideRight {
+  float: left;
+  width: 160px;
+  height:73px;
+  position:absolute;
+  top: 0px;
+  left:830px;
+}
+#sidePanas {
+  float: left;
+  width: 160px;
+  height:73px;
+  position:absolute;
+  top: 75px;
+  left:830px;
+}
+
+#sideMitsubishi {
+  float: left;
+  width: 160px;
+  height:73px;
+  position:absolute;
+  top: 150px;
+  left:830px;
+}
+
+#sideRosenberg {
+  float: left;
+  width: 160px;
+  height:73px;
+  position:absolute;
+  top: 225px;
+  left:830px;
+}
+
+#sideMeptek {
+  float: left;
+  width: 160px;
+  height:73px;
+  position:absolute;
+  top: 300px;
+  left:830px;
+}
+
+#sideOstberg {
+  float: left;
+  width: 160px;
+  height:73px;
+  position:absolute;
+  top: 375px;
+  left:830px;
+}
+
+#sideRemak {
+  float: left;
+  width: 160px;
+  height:73px;
+  position:absolute;
+  top: 450px;
+  left:830px;
+}
+
+#sideRuck {
+  float: left;
+  width: 160px;
+  height:73px;
+  position:absolute;
+  top: 525px;
+  left:830px;
+}
+
+#sideAmalva {
+  float: left;
+  width: 160px;
+  height:73px;
+  position:absolute;
+  top: 600px;
+  left:830px;
+}
+
+#sideNed {
+  float: left;
+  width: 160px;
+  height:73px;
+  position:absolute;
+  top: 675px;
+  left:830px;
+}
+
+
+.Pos0 
+{
+  display: block;
+  position: absolute;
+  width: 210px;
+  top: 220px;
+  left: 800px;
+}
+#footer {
+   width: 995px;
+  height: 180px;
+  position: relative;
+  text-align: center;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 9px;
+  color:#666666;
+  background-image: url(../images/ft_back.gif);
+  background-repeat: repeat-x;
+  font-weight: normal;
+  background-position: center;
+  margin-top: 0;
+  margin-right: auto;
+  margin-bottom: 0;
+  margin-left: auto; 
+}

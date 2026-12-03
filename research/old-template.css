@@ -1,0 +1,73 @@
+@import url(modules.css);
+@import url(layouts.css);
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, font, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+ caption, tbody, tfoot, thead, th, tr, td, table {
+  margin: 2;
+  padding: 0;
+  border: 1;
+  outline: 0;
+  font-size: 100%;
+  font-weight:normal;
+  vertical-align: top;  
+}
+
+ol, ul {
+  list-style: none;
+}
+blockquote, q {
+  quotes: none;
+}
+:focus {
+  outline: 0;
+}
+ins {
+  text-decoration: none;
+}
+del {
+  text-decoration: line-through;
+}
+
+html {
+  height: 100%;
+}
+body {
+  
+  font: 12px/18px Arial, Tahoma, Verdana, sans-serif;
+  width: 100%;
+  height: 100%;
+}
+a {
+  color: #0000FF;
+  outline: none;
+  text-decoration: underline;
+}
+a:hover {
+  text-decoration: none;
+}
+p {
+  margin: 0 0 18px 
+}
+img {
+  border: none;
+}
+input {
+  vertical-align: middle;
+}
+
+#content {
+  
+  padding-top: 0;
+  padding-right: 100px;
+  padding-bottom: 0;
+  padding-left: 205px;
+      
+}
+
