@@ -4,8 +4,8 @@ const drawing=(type)=>`<svg viewBox="0 0 320 180" fill="none" aria-hidden="true"
 export const home=`
 <section class="v3-hero container" aria-labelledby="hero-title">
  <div class="v3-location">Санкт-Петербург <span>Работаем с 1998 года</span></div>
- <div class="v3-hero-top"><h1 id="hero-title">Вентиляция <br>для коммерческих <br><em>помещений.</em></h1><div class="v3-hero-action"><p>Проектируем. <br>Монтируем. <br>Проверяем.</p>${button('Обсудить объект','#request')}</div></div>
- <figure class="v3-panorama"><picture><source media="(max-width:640px)" srcset="/assets/office-editorial-960.webp"><source srcset="/assets/office-editorial-1600.webp 1600w, /assets/office-editorial-2400.webp 2400w" sizes="95vw"><img src="/assets/office-editorial.jpg" alt="Офис со стеклянными перегородками — архитектурная иллюстрация" width="2400" height="1602" fetchpriority="high"></picture><figcaption>Архитектурная иллюстрация · Unsplash</figcaption><div class="v3-photo-note" aria-hidden="true">Воздух — часть <br>архитектуры.</div></figure>
+ <div class="v3-hero-top"><h1 id="hero-title">Вентиляция <br>для коммерческих <br><em>помещений.</em></h1><div class="v3-hero-action"><p>Проектирование, монтаж и паспортизация.</p>${button('Обсудить объект','#request')}</div></div>
+ <figure class="v3-panorama"><picture><source media="(max-width:640px)" srcset="/assets/office-editorial-960.webp"><source srcset="/assets/office-editorial-1600.webp 1600w, /assets/office-editorial-2400.webp 2400w" sizes="95vw"><img src="/assets/office-editorial.jpg" alt="Офис со стеклянными перегородками — архитектурная иллюстрация" width="2400" height="1602" fetchpriority="high"></picture><figcaption>Архитектурная иллюстрация · Unsplash</figcaption></figure>
 </section>
 <section class="v3-tasks container" aria-labelledby="tasks-title">
  <div class="v3-section-head"><h2 id="tasks-title">Что нужно вашему объекту?</h2><a class="text-link" href="/uslugi/">Все услуги ${arrow}</a></div>
