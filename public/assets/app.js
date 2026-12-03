@@ -15,7 +15,7 @@ const filters=[...document.querySelectorAll('[data-filter]')];
 filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(f=>{f.classList.toggle('active',f===b);f.setAttribute('aria-pressed',String(f===b))});let count=0;document.querySelectorAll('[data-category]').forEach(p=>{p.hidden=b.dataset.filter!=='all'&&p.dataset.category!==b.dataset.filter;if(!p.hidden)count++});const status=document.getElementById('filter-status');if(status)status.textContent=`Показано работ: ${count}`}));
 document.querySelectorAll('.request-form').forEach(form=>{
  const select=form.elements.service;
- const current=location.pathname.match(/^\/uslugi\/([^/]+)\/$/)?.[1];
+ const current=location.pathname.slice((document.documentElement.dataset.basePath||'').length).match(/^\/uslugi\/([^/]+)\/$/)?.[1];
  if(current&&[...select.options].some(o=>o.value===current))select.value=current;
  form.addEventListener('submit',e=>{
   e.preventDefault();if(!form.reportValidity())return;

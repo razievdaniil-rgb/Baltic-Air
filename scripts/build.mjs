@@ -5,6 +5,17 @@ import {pages} from '../src/pages.mjs';
 import {layout,logo} from '../src/components.mjs';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out=path.join(root,'dist');
+const basePath=(process.env.PUBLIC_BASE_PATH||'').replace(/\/$/,'');
+const preview=process.env.SITE_PREVIEW==='1';
+if(basePath&&!/^\/[A-Za-z0-9_-]+$/.test(basePath))throw Error('Invalid PUBLIC_BASE_PATH');
+function render(p){
+ let html=layout({...p,noindex:p.noindex||preview});
+ if(!basePath)return html;
+ html=html.replace('<html lang="ru">',`<html lang="ru" data-base-path="${basePath}">`);
+ html=html.replace(/\b(href|src)="\/(?!\/)([^"]*)"/g,(_,attribute,value)=>`${attribute}="${basePath}/${value}"`);
+ html=html.replace(/\bsrcset="([^"]*)"/g,(_,value)=>`srcset="${value.replace(/(^|,\s*)\//g,`$1${basePath}/`)}"`);
+ return html;
+}
 // Remove only this project's generated output, after verifying the resolved target.
 if(path.dirname(path.resolve(out))!==path.resolve(root)||path.basename(out)!=='dist')throw Error('Unsafe output directory');
 await fs.rm(out,{recursive:true,force:true});
@@ -14,12 +25,13 @@ const seen=new Set();
 for(const p of pages){
  if(seen.has(p.path))throw Error('Duplicate route '+p.path);seen.add(p.path);
  const dir=path.join(out,p.path);await fs.mkdir(dir,{recursive:true});
- await fs.writeFile(path.join(dir,'index.html'),layout(p));
+ await fs.writeFile(path.join(dir,'index.html'),render(p));
 }
 await fs.copyFile(path.join(out,'404/index.html'),path.join(out,'404.html'));
-const indexable=pages.filter(p=>!p.noindex);
+const indexable=preview?[]:pages.filter(p=>!p.noindex);
 await fs.writeFile(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p=>`  <url><loc>https://balticair.ru${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
-await fs.writeFile(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: https://balticair.ru/sitemap.xml\n');
+await fs.writeFile(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\n'+(preview?'':'Sitemap: https://balticair.ru/sitemap.xml\n'));
+await fs.writeFile(path.join(out,'.nojekyll'),'');
 const migration=JSON.parse(await fs.readFile(path.join(root,'src/redirects.json'),'utf8'));
 const accepted=migration.filter(r=>r.action==='301');
 const redirects=accepted.filter(r=>!r.from.includes('?')).map(r=>`${r.from} ${r.to} 301`).join('\n');

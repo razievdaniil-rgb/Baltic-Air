@@ -1,0 +1,8 @@
+office-editorial.jpg, office-editorial-960.webp, office-editorial-1600.webp, office-editorial-2400.webp
+Source: Unsplash, https://images.unsplash.com/photo-1497366754035-f200968a6e72
+License: https://unsplash.com/license
+Purpose: architectural illustration of commercial interiors, not a Baltic Air project photograph.
+Responsive WebP versions supplied by Unsplash's image CDN.
+
+The remaining photographs and document scans were copied from the original balticair.ru
+provided by the site owner. They remain explicitly described as archive material.
