@@ -260,3 +260,23 @@
 @media print{.is-inner .opening-screen.inner-opening{min-height:0}.is-inner .inner-cover img{height:220px}.is-inner .inner-intro-visual{break-inside:avoid}}
 
 @media(max-width:700px) and (max-height:700px){.is-inner .archive-link{padding:16px;margin-top:18px}.is-inner .archive-link p{margin-bottom:8px}.is-inner .archive-link>a{margin-top:8px}}
+/* Live Yandex map and address remain one contact card. */
+.is-inner .inner-address--map{padding:0;display:block;overflow:hidden;background:#f2f5fc}
+.is-inner .inner-address-map{height:clamp(220px,32vh,280px);background:#e8eef5;border-bottom:1px solid #e2e8f4}
+.is-inner .inner-address-map iframe{display:block;width:100%;height:100%;border:0}
+.is-inner .inner-address-info{padding:24px 28px}
+.is-inner .inner-address-info .inner-card-label{margin-bottom:9px}
+.is-inner .inner-address-info h2{font-size:30px}
+.is-inner .inner-address-info>p{font-size:12px;color:#71829e;margin:10px 0 15px}
+.is-inner .inner-address-contacts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:#536d95}
+.is-inner .inner-address-info>.button{margin-top:19px;font-size:12px;min-height:44px;padding:12px 20px}
+@media(max-width:700px){
+ .is-inner .inner-address--map{padding:0}
+ .is-inner .inner-address-map{height:240px}
+ .is-inner .inner-address-info{padding:20px}
+ .is-inner .inner-address-info h2{font-size:27px}
+ .is-inner .inner-address-info>p{font-size:11px}
+ .is-inner .inner-address-contacts{font-size:12px;gap:7px 15px}
+ .is-inner .inner-address-info>.button{font-size:11px;margin-top:17px}
+}
+@media(max-width:700px) and (max-height:700px){.is-inner .inner-address-map{height:220px}.is-inner .inner-address-info{padding:17px 19px}}
